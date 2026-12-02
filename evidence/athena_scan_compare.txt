@@ -1,0 +1,5 @@
+Athena scan comparison, 2026-11-05 18:17: rooftop solar systems installed in 2024
+A raw CSV (wide): answer 319,181, scanned 2,473,282 bytes (2.4 MB), 877 ms, query id 97fec784-af9f-44ea-9d08-6999ab5a96a3
+B cleansed Parquet (partition + column pruning): answer 319,181, scanned 27,686 bytes (27.0 KB), 495 ms, query id d41b96fc-2a46-426a-8cb2-5e9674fb94b8
+Same answer: YES
+Reduction: 98.9% less data scanned

@@ -1,0 +1,30 @@
+# How dbt connects. No secrets in here: AWS credentials come from your AWS CLI
+# session, Snowflake login details from environment variables.
+#   Athena:     dbt build --profiles-dir .
+#   Snowflake:  dbt build --profiles-dir . --target snowflake   (stage 4b)
+solar_suburbs:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      region_name: "{{ env_var('AWS_REGION', 'ap-southeast-2') }}"
+      database: awsdatacatalog          # the Glue Data Catalog
+      schema: solar_curated             # Glue database where dbt creates models
+      work_group: "{{ env_var('ATHENA_WORKGROUP', 'solar-suburbs-lake-wg') }}"
+      s3_staging_dir: "s3://{{ env_var('ATHENA_RESULTS_BUCKET', 'placeholder-results') }}/dbt/"
+      s3_data_dir: "s3://{{ env_var('LAKE_BUCKET', 'placeholder-lake') }}/curated/"
+      threads: 4
+      num_retries: 1
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'placeholder-account') }}"   # <org>-<account>, e.g. coxaekw-dc19324 (from the Snowsight URL app.snowflake.com/<org>/<account>)
+      user: "{{ env_var('SNOWFLAKE_USER', 'placeholder-user') }}"
+      # Key-pair login (scripts/snowflake_keypair.py). externalbrowser only works with a
+      # SAML SSO provider; trial accounts need MFA for passwords, so key pair is simplest.
+      authenticator: "{{ env_var('SNOWFLAKE_AUTHENTICATOR', 'snowflake_jwt') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
+      warehouse: SOLAR_WH
+      database: SOLAR_SUBURBS
+      schema: CURATED
+      threads: 4

@@ -1,0 +1,22 @@
+# Stage 4: dbt turns the cleansed table into tested, documented, business-ready models.
+name: solar_suburbs
+version: "1.0.0"
+config-version: 2
+profile: solar_suburbs
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  solar_suburbs:
+    staging:
+      # A view stores only the SQL, not data: always fresh, costs nothing to build.
+      +materialized: view
+    marts:
+      # Marts are real tables (Parquet in s3://<lake>/curated/) so dashboards read
+      # pre-computed results instead of re-running the logic every time.
+      +materialized: table
+      +format: parquet
+      +write_compression: snappy   # format/compression/partitioned_by are Athena settings; Snowflake ignores them

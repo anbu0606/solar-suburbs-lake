@@ -1,0 +1,4 @@
+# Local tests (stage 3). Python 3.11 + Java 17 needed for PySpark.
+pyspark==3.5.4   # Glue 5.0 runs Spark 3.5
+pytest>=8,<9
+boto3>=1.35

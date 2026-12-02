@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_cer__installations
+    description: "Cleansed CER values with a proper month_start date."
+    columns:
+      - name: state
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["NSW", "VIC", "QLD", "SA", "WA", "TAS", "NT", "ACT", "UNKNOWN"]
+      - name: technology
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["solar_pv", "battery", "solar_water_heater", "air_source_heat_pump", "small_wind", "small_hydro"]
+      - name: measure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["installations", "capacity"]
+      - name: month_start
+        data_tests: [not_null]

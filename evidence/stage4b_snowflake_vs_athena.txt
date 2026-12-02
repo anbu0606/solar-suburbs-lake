@@ -1,0 +1,17 @@
+Stage 4b: Snowflake vs Athena (query 08), checked 2 Dec 2026
+dataset | cells SF | cells Athena | total SF | total Athena | match
+battery_capacity | 40016 | 40016 | 16240550.354 | 16240550.354 | yes
+battery_installations | 40016 | 40016 | 582649.0 | 582649.0 | yes
+heat_pump_installations | 501220 | 501220 | 732176.0 | 732176.0 | yes
+hydro_capacity | 210 | 210 | 38.88 | 38.88 | yes
+hydro_installations | 210 | 210 | 10.0 | 10.0 | yes
+solar_pv_capacity | 534090 | 534090 | 30707763.256 | 30707763.256 | yes
+solar_pv_installations | 534090 | 534090 | 4308741.0 | 4308741.0 | yes
+solar_water_heater_installations | 563540 | 563540 | 667606.0 | 667606.0 | yes
+wind_capacity | 11891 | 11891 | 439.92 | 439.92 | yes
+wind_installations | 11891 | 11891 | 99.0 | 99.0 | yes
+all 10 match: True
+total cells: 2237174
+2024 solar installations in Snowflake: 319181 (screenshot evidence/Screenshots/evidenceScreenshots.png)
+parquet files listed by LIST @CLEANSED_STAGE: 108
+dbt build --target snowflake: PASS=23 WARN=0 ERROR=0 (4 table models, 1 view, 18 tests)

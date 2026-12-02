@@ -1,0 +1,1 @@
+# Extra packages for the Airflow image (none needed today; amazon provider + boto3 are included).

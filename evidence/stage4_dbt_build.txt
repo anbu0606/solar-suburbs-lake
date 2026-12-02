@@ -1,0 +1,27 @@
+dbt build (Athena target), 2026-12-01, dbt 1.10.13 + dbt-athena 1.10.2
+2 of 23 PASS source_not_null_solar_cleansed_installations_monthly_value ........ [PASS in 3.14s]
+1 of 23 PASS source_not_null_solar_cleansed_installations_monthly_postcode ..... [PASS in 3.15s]
+3 of 23 OK created sql view model solar_curated.stg_cer__installations ......... [OK -1 in 3.29s]
+4 of 23 PASS accepted_values_stg_cer__installations_measure__installations__capacity  [PASS in 4.21s]
+5 of 23 PASS accepted_values_stg_cer__installations_state__NSW__VIC__QLD__SA__WA__TAS__NT__ACT__UNKNOWN  [PASS in 4.32s]
+6 of 23 PASS accepted_values_stg_cer__installations_technology__solar_pv__battery__solar_water_heater__air_source_heat_pump__small_wind__small_hydro  [PASS in 4.43s]
+7 of 23 PASS not_null_stg_cer__installations_month_start ....................... [PASS in 5.13s]
+8 of 23 OK created sql table model solar_curated.fct_monthly_installations ..... [OK 531279 in 7.80s]
+10 of 23 PASS assert_no_negative_values ........................................ [PASS in 3.34s]
+9 of 23 PASS assert_battery_data_starts_july_2025 .............................. [PASS in 3.35s]
+12 of 23 PASS not_null_fct_monthly_installations_postcode ...................... [PASS in 3.42s]
+11 of 23 PASS not_null_fct_monthly_installations_installation_key .............. [PASS in 3.49s]
+13 of 23 PASS unique_fct_monthly_installations_installation_key ................ [PASS in 2.12s]
+14 of 23 OK created sql table model solar_curated.dim_postcodes ................ [OK 2811 in 6.95s]
+15 of 23 OK created sql table model solar_curated.mart_state_monthly ........... [OK 1701 in 7.06s]
+18 of 23 PASS relationships_fct_monthly_installations_postcode__postcode__ref_dim_postcodes_  [PASS in 3.22s]
+16 of 23 PASS not_null_dim_postcodes_postcode .................................. [PASS in 3.34s]
+19 of 23 PASS unique_dim_postcodes_postcode .................................... [PASS in 2.97s]
+17 of 23 PASS not_null_dim_postcodes_state ..................................... [PASS in 3.40s]
+20 of 23 PASS assert_mart_total_matches_fact ................................... [PASS in 2.71s]
+21 of 23 PASS not_null_mart_state_monthly_month_start .......................... [PASS in 2.63s]
+22 of 23 OK created sql table model solar_curated.mart_battery_attach_rate ..... [OK 135 in 6.24s]
+23 of 23 PASS not_null_mart_battery_attach_rate_battery_installations .......... [PASS in 2.17s]
+Completed successfully
+Done. PASS=23 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=23
+dbt docs generate: catalog.json written 03:23 UTC (5 models, 1 source)

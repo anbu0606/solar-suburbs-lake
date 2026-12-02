@@ -1,0 +1,34 @@
+(.venv) PS C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake> aws glue get-table --database-name solar_raw --name solar_pv_installations --query "Table.StorageDescriptor.SerdeInfo.SerializationLibrary"
+"org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe"
+
+(.venv) PS C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake> python scripts\athena_scan_compare.py --year 2024
+Traceback (most recent call last):
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\scripts\athena_scan_compare.py", line 79, in <module>
+    main()
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\scripts\athena_scan_compare.py", line 61, in main
+    for label, sql in (("A raw CSV (wide)", raw_sql(args.year)), ("B cleansed Parquet (partition + column pruning)", cleansed_sql(args.year))):
+                                            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\scripts\athena_scan_compare.py", line 36, in raw_sql
+    table = boto3.client("glue").get_table(DatabaseName="solar_raw", Name="solar_pv_installations")["Table"]
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\.venv\Lib\site-packages\boto3\__init__.py", line 93, in client
+    return _get_default_session().client(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\.venv\Lib\site-packages\boto3\session.py", line 337, in client
+    return self._session.create_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\.venv\Lib\site-packages\botocore\context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\.venv\Lib\site-packages\botocore\session.py", line 986, in create_client
+    credentials = self.get_credentials()
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\.venv\Lib\site-packages\botocore\session.py", line 522, in get_credentials
+    ).load_credentials()
+      ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\.venv\Lib\site-packages\botocore\credentials.py", line 2250, in load_credentials
+    creds = provider.load()
+            ^^^^^^^^^^^^^^^
+  File "C:\Users\anbua\Downloads\Job search antigravity\solar-suburbs-lake\.venv\Lib\site-packages\botocore\credentials.py", line 2761, in load
+    raise MissingDependencyException(
+botocore.exceptions.MissingDependencyException: Missing Dependency: Using the login credential provider requires an additional dependency. You will need to pip install "botocore[crt]" before proceeding.

@@ -1,0 +1,38 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+
+# Secrets and local env
+.env
+.aws.env
+airflow/.env
+airflow/.aws.env
+
+# Data (CER CSVs if you download them by hand; re-download, don't commit)
+data/*
+!data/README.md
+out/
+
+# Python / Spark / dbt
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+spark-warehouse/
+metastore_db/
+derby.log
+dbt/solar_suburbs/target/
+dbt/solar_suburbs/logs/
+dbt/solar_suburbs/dbt_packages/
+
+# Evidence screenshots can show the account ID: check before committing
+evidence/screenshots/
+dbt/solar_suburbs/.user.yml
+
+# Generated Snowflake SQL (contains the account ID)
+snowflake/setup.sql
+snowflake/load.sql

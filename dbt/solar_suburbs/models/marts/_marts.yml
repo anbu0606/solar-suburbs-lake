@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fct_monthly_installations
+    description: "One row per postcode, technology and month."
+    columns:
+      - name: installation_key
+        description: "postcode|technology|YYYY-MM (the grain of this table)."
+        data_tests: [not_null, unique]
+      - name: postcode
+        description: "Every postcode must exist in dim_postcodes."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_postcodes')
+                field: postcode
+
+  - name: dim_postcodes
+    description: "One row per postcode."
+    columns:
+      - name: postcode
+        data_tests: [not_null, unique]
+      - name: state
+        data_tests: [not_null]
+
+  - name: mart_state_monthly
+    description: "Installations and capacity per state, technology and month."
+    columns:
+      - name: month_start
+        data_tests: [not_null]
+
+  - name: mart_battery_attach_rate
+    description: "Home batteries installed per 100 rooftop solar systems, by state and month (from July 2025)."
+    columns:
+      - name: battery_installations
+        data_tests: [not_null]

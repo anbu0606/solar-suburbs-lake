@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: solar_cleansed
+    description: "Cleansed layer written by the Glue job: one row per dataset, postcode and month."
+    # Same source, two warehouses: Athena reads the Glue catalog, Snowflake reads the
+    # table loaded by snowflake/load.sql. target.type is 'athena' or 'snowflake'.
+    database: "{{ 'SOLAR_SUBURBS' if target.type == 'snowflake' else 'awsdatacatalog' }}"
+    schema: "{{ 'CLEANSED' if target.type == 'snowflake' else 'solar_cleansed' }}"
+    tables:
+      - name: installations_monthly
+        description: "Clean Energy Regulator small-scale installations by postcode and month (CC BY 4.0), unpivoted."
+        columns:
+          - name: postcode
+            data_tests: [not_null]
+          - name: value
+            data_tests: [not_null]

@@ -1,0 +1,28 @@
+# Local Airflow for learning: ONE container running "airflow standalone"
+# (scheduler + API server/UI + DAG processor + SQLite metadata DB in one process).
+# Good for a laptop; production would use separate services and Postgres (or MWAA).
+#
+#   cd airflow
+#   docker compose up --build      -> UI on http://localhost:8080 (no login, local only)
+services:
+  airflow:
+    build: .
+    image: solar-suburbs-airflow:local
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env        # bucket / job names (copy from .env.example, fill from terraform output)
+      - .aws.env    # short-lived AWS credentials (see README, stage 5)
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"   # local only: skip the login page
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      PYTHONPATH: /opt/project                                # so DAG tasks can import ingest/ and pipeline_checks/
+      SOLAR_PROJECT_DIR: /opt/project
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ..:/opt/project:ro          # the whole repo, read-only (code, dbt project, data/)
+      - airflow-home:/opt/airflow   # keeps run history between restarts
+volumes:
+  airflow-home:
